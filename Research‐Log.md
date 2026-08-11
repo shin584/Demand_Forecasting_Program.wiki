@@ -72,6 +72,7 @@
 </body></html><!--EndFragment-->
 </body>
 </html>
+
 ---
 # 파생 변수 및 외부 요인
 ## DB 내부 데이터 기반의 파생 변수
