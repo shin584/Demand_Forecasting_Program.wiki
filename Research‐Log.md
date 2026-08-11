@@ -61,7 +61,7 @@
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+<!--StartFragment--><html><head></head><body><h3 data-path-to-node="2" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">내방 예정 예측 모델용 데이터셋 마트</h3>
 기준일자 | 고객ID | 나이 | 성별 | 가족_총내방 | 가족_총매출 | 마지막방문_경과일 | 남은_약_일수 | 내일이_예약일 | 만성질환 | 장기투약_일수 | 주요_진료과 | 주요_약품속명 | 내일 방문 (Target)
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 2026-07-16 | C001 | 65 | M | 12회 | 150,000 | 29일 | 1일 | 1 (Yes) | 1 (Yes) | 30일 | 내과(01) | 아스피린 외 | 1 (방문함)
@@ -72,7 +72,6 @@
 </body></html><!--EndFragment-->
 </body>
 </html>
-
 ---
 # 파생 변수 및 외부 요인
 ## DB 내부 데이터 기반의 파생 변수
