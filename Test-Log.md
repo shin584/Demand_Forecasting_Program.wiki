@@ -1,27 +1,451 @@
 # 데이터 추출
 ## Step 1 : 주요 테이블들의 모든 칼럼명 확인
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><div _ngcontent-ng-c569515675="" inline-copy-host="" class="markdown markdown-main-panel md-content enable-luminous-fast-follows enable-updated-hr-color stronger" id="model-response-message-contentr_816e21f280862952" aria-busy="false" aria-live="polite" dir="ltr" style="--animation-duration: 400ms; --fade-animation-function: ease-out; animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; flex-direction: column; float: none; gap: 0px; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 2.4px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rule: 2.4px rgb(31, 31, 31); rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><div class="" dir="" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; flex-direction: row; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 2.4px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rule: 2.4px rgb(31, 31, 31); rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; margin-top: 0px !important; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">제공해주신 데이터베이스 스키마 정의서를 각 테이블별로 묶어 깔끔한 마크다운 표 형식으로 정리했습니다.</div><h3 data-path-to-node="1" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; flex-direction: row; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 2.4px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rule: 2.4px rgb(31, 31, 31); rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important;">1. dbo.tbl가족총매출</h3>
-컬럼명 | 데이터 타입 | 길이 | Null 허용
--- | -- | -- | --
-가족ID | int | NULL | NO
-총내방 | int | NULL | YES
-총매출 | money | NULL | YES
-총미수 | money | NULL | YES
-총환불 | money | NULL | YES
-당월내방 | int | NULL | YES
-당월매출 | money | NULL | YES
-메모 | text | 2147483647 | YES
-최종수정일 | datetime | NULL | YES
-최초내방일 | datetime | NULL | YES
-최종내방일 | datetime | NULL | YES
-장기고객관리 | tinyint | NULL | YES
+### 1. dbo.tbl가족총매출
 
-</div></body></html><!--EndFragment-->
-</body>
-</html>
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| 가족ID | int | NULL | NO |
+| 총내방 | int | NULL | YES |
+| 총매출 | money | NULL | YES |
+| 총미수 | money | NULL | YES |
+| 총환불 | money | NULL | YES |
+| 당월내방 | int | NULL | YES |
+| 당월매출 | money | NULL | YES |
+| 메모 | text | 2147483647 | YES |
+| 최종수정일 | datetime | NULL | YES |
+| 최초내방일 | datetime | NULL | YES |
+| 최종내방일 | datetime | NULL | YES |
+| 장기고객관리 | tinyint | NULL | YES |
+
+---
+
+### 2. dbo.tbl고객
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| 고객ID | int | NULL | NO |
+| 가족ID | int | NULL | YES |
+| 이름 | varchar | 100 | YES |
+| 성별 | char | 2 | YES |
+| 생년월일 | datetime | NULL | YES |
+| 양음 | char | 2 | YES |
+| 전화번호 | varchar | 50 | YES |
+| 전화직장 | varchar | 50 | YES |
+| 연락처 | varchar | 50 | YES |
+| 우편번호 | char | 7 | YES |
+| 시도 | varchar | 10 | YES |
+| 구군 | varchar | 30 | YES |
+| 동면 | varchar | 60 | YES |
+| 아파트명 | varchar | 20 | YES |
+| 동호 | varchar | 10 | YES |
+| 주소 | varchar | 100 | YES |
+| 주소사용 | bit | NULL | NO |
+| email | varchar | 100 | YES |
+| 등급 | varchar | 10 | YES |
+| 점수 | int | NULL | YES |
+| 구ID | varchar | 15 | YES |
+| 수정일 | datetime | NULL | YES |
+| active | bit | NULL | NO |
+| 바코드 | varchar | 16 | YES |
+| 바코드타입 | varchar | 4 | YES |
+| 별칭 | varchar | 20 | YES |
+| 비고1 | varchar | 100 | YES |
+| 비고2 | varchar | 100 | YES |
+| 음주 | tinyint | NULL | YES |
+| 흡연 | tinyint | NULL | YES |
+| 기혼 | tinyint | NULL | YES |
+| 만성질환 | varchar | 2000 | YES |
+| 특이사항 | varchar | 2000 | YES |
+| 조합구분 | varchar | 16 | YES |
+| 조합기호 | varchar | 16 | YES |
+| 조합명칭 | varchar | 64 | YES |
+| 증번호 | varchar | 20 | YES |
+| 피보험자 | varchar | 34 | YES |
+| 관계 | varchar | 12 | YES |
+| 만기일 | datetime | NULL | YES |
+| 총내방 | int | NULL | NO |
+| 총매출 | money | NULL | NO |
+| 총미수 | money | NULL | NO |
+| 총환불 | money | NULL | NO |
+| 당월내방 | int | NULL | NO |
+| 당월매출 | money | NULL | NO |
+| 최초내방일 | datetime | NULL | NO |
+| 최종내방일 | datetime | NULL | NO |
+| 장기고객관리 | tinyint | NULL | YES |
+| 최종수정일 | datetime | NULL | NO |
+| 신생아 | tinyint | NULL | YES |
+| 생일나이계산 | bit | NULL | NO |
+| 사용빈도 | int | NULL | NO |
+| 취득일 | smalldatetime | NULL | NO |
+| 상실일 | smalldatetime | NULL | NO |
+| 중증환자등록번호 | varchar | 15 | YES |
+| 중증환자등록번호취득일 | smalldatetime | NULL | YES |
+| IsSMS | bit | NULL | NO |
+| IsSMSCallBack | bit | NULL | NO |
+| 수진자조회일 | smalldatetime | NULL | NO |
+| 현금영수증카드 | varchar | 20 | NO |
+| 보호자이름 | varchar | 24 | NO |
+| 희귀난치승인일 | smalldatetime | NULL | NO |
+| 희귀난치종료일 | smalldatetime | NULL | NO |
+| 차상위시작일 | smalldatetime | NULL | NO |
+| 차상위종료일 | smalldatetime | NULL | NO |
+| 차상위구분 | tinyint | NULL | NO |
+| 차상위특정기호 | varchar | 4 | NO |
+| 산정특례희귀등록번호 | varchar | 15 | NO |
+| 산정특례희귀등록일 | smalldatetime | NULL | NO |
+| 산정특례화상등록번호 | varchar | 15 | YES |
+| 산정특례화상등록일 | smalldatetime | NULL | YES |
+| 동일성분의약품제한등록일 | datetime | NULL | YES |
+| 동일성분의약품제한종료일 | datetime | NULL | YES |
+| 보호자주민번호 | varbinary | 128 | YES |
+| 주민등록번호 | varbinary | 128 | YES |
+| 피주민등록번호 | varbinary | 128 | YES |
+| 이름2 | varchar | 24 | YES |
+| 산정특례결핵등록번호 | varchar | 15 | YES |
+| 산정특례결핵등록일 | smalldatetime | NULL | YES |
+| 중증환자등록번호종료일 | smalldatetime | NULL | YES |
+| 산정특례희귀종료일 | smalldatetime | NULL | YES |
+| 산정특례화상종료일 | smalldatetime | NULL | YES |
+| 산정특례결핵종료일 | smalldatetime | NULL | YES |
+| 산정특례극희귀등록번호 | varchar | 50 | YES |
+| 산정특례극희귀등록일 | smalldatetime | NULL | YES |
+| 산정특례극희귀종료일 | smalldatetime | NULL | YES |
+| 산정특례상세불명희귀등록번호 | varchar | 50 | YES |
+| 산정특례상세불명희귀등록일 | smalldatetime | NULL | YES |
+| 산정특례상세불명희귀종료일 | smalldatetime | NULL | YES |
+| 소득공제제외 | bit | NULL | NO |
+| 조산아등록번호 | varchar | 50 | YES |
+| 조산아등록일 | smalldatetime | NULL | YES |
+| 조산아종료일 | smalldatetime | NULL | YES |
+| 산정특례중증치매등록번호 | varchar | 15 | YES |
+| 산정특례중증치매등록일 | smalldatetime | NULL | YES |
+| 산정특례중증치매종료일 | smalldatetime | NULL | YES |
+| 외국인 | bit | NULL | NO |
+| 산정특례중증난치등록번호 | varchar | 15 | YES |
+| 산정특례중증난치등록일 | smalldatetime | NULL | YES |
+| 산정특례중증난치종료일 | smalldatetime | NULL | YES |
+| 산정특례기타염색체등록번호 | varchar | 15 | YES |
+| 산정특례기타염색체등록일 | smalldatetime | NULL | YES |
+| 산정특례기타염색체종료일 | smalldatetime | NULL | YES |
+| 여권번호 | varbinary | 128 | YES |
+| 산정특례잠복결핵등록번호 | varchar | 15 | YES |
+| 산정특례잠복결핵등록일 | smalldatetime | NULL | YES |
+| 산정특례잠복결핵종료일 | smalldatetime | NULL | YES |
+| 자립준비청년시작일 | smalldatetime | NULL | YES |
+| 자립준비청년종료일 | smalldatetime | NULL | YES |
+| 본인확인시작일 | datetime | NULL | YES |
+| 본인확인종료일 | datetime | NULL | YES |
+| 실손알림톡동의일자 | datetime | NULL | YES |
+| 실손환자CI | varchar | 100 | YES |
+| 주민번호HASH | varchar | 100 | YES |
+| 실손자동알림여부 | bit | NULL | YES |
+
+---
+
+### 3. dbo.tbl매출
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| 조제판매ID | int | NULL | NO |
+| 고객ID | int | NULL | NO |
+| 내방일 | datetime | NULL | NO |
+| 구분 | varchar | 8 | YES |
+| 보험 | bit | NULL | NO |
+| 사용자ID | varchar | 10 | YES |
+| 조제일수 | int | NULL | YES |
+| 다음내방일 | datetime | NULL | YES |
+| 장기조제 | tinyint | NULL | YES |
+| 최종수정일 | datetime | NULL | YES |
+| 신증 | tinyint | NULL | YES |
+| 진료구분 | varchar | 60 | YES |
+| 조제일수인정 | tinyint | NULL | YES |
+| 교부번호 | varchar | 64 | YES |
+| 사용기간 | int | NULL | YES |
+| 분할 | varchar | 20 | YES |
+| 복용시간 | varchar | 20 | YES |
+| 영수증 | tinyint | NULL | YES |
+| 복약지도 | bit | NULL | YES |
+| 복약지도코드 | varchar | 60 | YES |
+| 발행일 | datetime | NULL | YES |
+| 특정기호 | varchar | 50 | YES |
+| 공상구분 | tinyint | NULL | YES |
+| 진료기관구분 | varchar | 20 | YES |
+| 산정코드 | varchar | 3 | YES |
+| email전송 | varchar | 1 | YES |
+| 처방전일련번호 | int | NULL | YES |
+| 영수증발행일 | datetime | NULL | YES |
+| 영수증일련번호 | int | NULL | YES |
+| 임시저장 | bit | NULL | NO |
+| 조제약사ID | varchar | 10 | NO |
+| 묶음코드 | varchar | 10 | YES |
+| 처방전발행기관ID | int | NULL | NO |
+| 요양급여일수 | int | NULL | YES |
+| 현금영수증iD | int | NULL | YES |
+| 약사본인조제여부 | bit | NULL | YES |
+| iUBDocCode | varchar | 20 | YES |
+| 의료급여승인ID | int | NULL | NO |
+| 임부 | bit | NULL | NO |
+| 조제약사 | varchar | 50 | YES |
+| 복약지도시각 | datetime | NULL | YES |
+| 수납창수납 | bit | NULL | NO |
+| 라벨프린트 | bit | NULL | YES |
+| 신용카드ID | int | NULL | YES |
+| 달빛어린이 | bit | NULL | YES |
+| 가루약 | int | NULL | YES |
+| 의료급여자격조회ID | int | NULL | NO |
+| 약봉투출력여부 | bit | NULL | YES |
+| 조제료산정안함 | bit | NULL | YES |
+| Is자가투여주사제 | bit | NULL | YES |
+| 조제료미산정Type | int | NULL | YES |
+| 조제Flag | int | NULL | YES |
+| 코로나확진 | bit | NULL | YES |
+| 소명자료 | bit | NULL | YES |
+| 코로나확진대면 | bit | NULL | YES |
+| 비대면 | int | NULL | YES |
+| 수진자본인확인여부 | bit | NULL | YES |
+| 도서벽지 | bit | NULL | YES |
+| POSID | int | NULL | YES |
+
+---
+
+### 4. dbo.TBL매출의료급여자격조회
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| 의료급여자격조회ID | int | NULL | NO |
+| 고객ID | int | NULL | NO |
+| 조제판매ID | int | NULL | NO |
+| 수진자성명 | varchar | 40 | YES |
+| 의료급여기관번호 | varchar | 8 | NO |
+| 자격여부 | tinyint | NULL | NO |
+| 자격취득일 | varchar | 8 | NO |
+| 세대주성명 | varchar | 40 | NO |
+| 보장기관기호 | varchar | 11 | YES |
+| 시설기호 | varchar | 11 | NO |
+| 급여제한일자 | varchar | 8 | NO |
+| 본인부담여부 | varchar | 4 | NO |
+| 건강생활유지비잔액 | money | NULL | NO |
+| 선택기관기호1 | varchar | 8 | NO |
+| 선택기관기호2 | varchar | 8 | NO |
+| 선택기관기호3 | varchar | 8 | NO |
+| 선택기관기호4 | varchar | 8 | NO |
+| 선택기관이름1 | varchar | 50 | NO |
+| 선택기관이름2 | varchar | 50 | NO |
+| 선택기관이름3 | varchar | 50 | NO |
+| 선택기관이름4 | varchar | 50 | NO |
+| 출국자여부 | varchar | 1 | NO |
+| 장애인등록일자 | varchar | 18 | NO |
+| 서버메시지Code | varchar | 8 | NO |
+| 서버메시지 | varchar | 300 | NO |
+| MsgType | varchar | 2 | NO |
+| ClientInfo | varchar | 50 | NO |
+| 데이터입력일자 | varchar | 15 | NO |
+| 승인경로 | tinyint | NULL | NO |
+| State | tinyint | NULL | NO |
+| 최종수정일 | datetime | NULL | NO |
+| 진료일자 | varchar | 8 | YES |
+| 희귀난치대상자 | varchar | 45 | YES |
+| 산전산모대상자 | varchar | 91 | YES |
+| 차상위대상자 | varchar | 21 | YES |
+| 중증암등록대상자 | varchar | 48 | YES |
+| 약국환자정보 | varchar | 70 | NO |
+| 산정특례화상등록대상자 | varchar | 40 | YES |
+| 동일성분의약품제한자 | varchar | 16 | YES |
+| 담당자주민번호 | varbinary | 128 | YES |
+| 수진자주민번호 | varbinary | 128 | YES |
+| 급여제한코드 | varchar | 2 | YES |
+| 산정특례결핵등록대상자 | varchar | 50 | YES |
+| 산정특례극희귀등록대상자 | varchar | 50 | YES |
+| 산정특례상세불명희귀등록대상자 | varchar | 50 | YES |
+| 조산아등록대상자 | varchar | 26 | YES |
+| 산정특례중증치매등록대상자 | varchar | 70 | YES |
+| 장애여부 | varchar | 1 | YES |
+| 산정특례중증난치등록대상자 | varchar | 50 | YES |
+| 산정특례기타염색체등록대상자 | varchar | 50 | YES |
+| 국적구분 | varchar | 2 | YES |
+| 요양병원입원여부 | varchar | 1 | YES |
+| 산정특례잠복결핵등록대상자 | varchar | 50 | YES |
+| 임신출산진료비잔액 | money | NULL | YES |
+| 비대면진료대상정보 | varchar | 10 | YES |
+| 자립준비청년대상자 | varchar | 20 | YES |
+
+---
+
+### 5. dbo.tbl조제약품
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| 조제판매ID | int | NULL | YES |
+| 내방일 | datetime | NULL | YES |
+| 고객ID | int | NULL | YES |
+| 약품ID | int | NULL | YES |
+| 약품코드 | varchar | 10 | YES |
+| 투약일수 | int | NULL | YES |
+| 보험 | bit | NULL | NO |
+| 항목구분 | char | 4 | YES |
+| 판매단위 | varchar | 50 | YES |
+| 소모량 | real | NULL | YES |
+| 판매량 | real | NULL | YES |
+| 판매단가 | money | NULL | YES |
+| 보험단가 | money | NULL | YES |
+| 입고단위 | varchar | 50 | YES |
+| 입고단가 | money | NULL | YES |
+| 관계 | real | NULL | YES |
+| 마진 | money | NULL | YES |
+| 약품순서 | int | NULL | YES |
+| 최종수정일 | datetime | NULL | YES |
+| 제약사 | varchar | 64 | YES |
+| 거래처 | varchar | 64 | YES |
+| 일회투약량 | real | NULL | YES |
+| 일일투여회수 | int | NULL | YES |
+| 조제구분 | tinyint | NULL | YES |
+| 용법코드 | varchar | 20 | YES |
+| 저가대체약품ID | int | NULL | YES |
+| 전액본인부담 | bit | NULL | NO |
+| DUR확인코드 | varchar | 1 | YES |
+| DUR확인시간 | varchar | 4 | YES |
+| DUR관련청구코드 | varchar | 9 | YES |
+| DUR확인자성명 | varchar | 30 | YES |
+| DUR확인내용 | varchar | 500 | YES |
+| 명세서메모 | varchar | 350 | YES |
+| 연말약품 | bit | NULL | YES |
+| 저함량사유코드 | varchar | 1 | NO |
+| 저함량조제사유 | varchar | 200 | NO |
+| 동일성분중복처방사유코드 | varchar | 1 | NO |
+| 무상지원 | bit | NULL | NO |
+| WAPPid | int | NULL | YES |
+| 보훈전액본인부담 | bit | NULL | NO |
+| ISPRN | bit | NULL | NO |
+| IsRepeat | bit | NULL | NO |
+| 백대백미만본인부담률 | money | NULL | YES |
+| 출력 | bit | NULL | YES |
+| 가루약 | bit | NULL | YES |
+| 대체약품ID | int | NULL | YES |
+
+---
+
+### 6. dbo.TBL진료과LIB
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| ID | int | NULL | NO |
+| 요양기관번호 | varchar | 8 | NO |
+| 종합병원명 | varchar | 50 | YES |
+| 의사명 | varchar | 50 | YES |
+| 의사면허번호 | varchar | 6 | YES |
+| 진료과코드1 | varchar | 3 | NO |
+| 진료과코드2 | varchar | 3 | YES |
+| 의사명2 | varchar | 50 | YES |
+
+---
+
+### 7. dbo.tbl처방병명
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| 조제판매ID | int | NULL | YES |
+| 병명코드 | varchar | 10 | YES |
+| 분류기호 | varchar | 10 | YES |
+| 한글병명 | varchar | 124 | YES |
+| 영문병명 | varchar | 124 | YES |
+| 과목 | varchar | 20 | YES |
+| 주상병Ck | bit | NULL | NO |
+| 의증Ck | bit | NULL | NO |
+| 병명순서 | int | NULL | YES |
+| 최종수정일 | datetime | NULL | YES |
+
+---
+
+### 8. dbo.tbl처방전
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| 처방전ID | int | NULL | NO |
+| 조제판매ID | int | NULL | YES |
+| 내방일 | datetime | NULL | YES |
+| 조제일수 | int | NULL | YES |
+| 조합기호 | varchar | 16 | YES |
+| 조합명칭 | varchar | 64 | YES |
+| 조합구분 | varchar | 16 | YES |
+| 증번호 | varchar | 20 | YES |
+| 피보험자 | varchar | 34 | YES |
+| 관계 | varchar | 12 | YES |
+| 만기일 | datetime | NULL | YES |
+| 신증 | tinyint | NULL | YES |
+| 발행기관기호 | varchar | 64 | YES |
+| 교부번호 | varchar | 32 | YES |
+| 참고사항 | varchar | 140 | YES |
+| 보험구분 | varchar | 6 | YES |
+| 발행일 | datetime | NULL | YES |
+| 발행기관 | varchar | 64 | YES |
+| 진료의명 | varchar | 20 | YES |
+| 진료의면허번호 | varchar | 6 | YES |
+| 면허종별 | varchar | 10 | YES |
+| 재해발생일 | datetime | NULL | YES |
+| Email | varchar | 64 | YES |
+| 의료기관전화번호 | varchar | 20 | YES |
+| 의료기관FAX | varchar | 20 | YES |
+| 이름 | varchar | 24 | YES |
+| 질병분류기호1 | varchar | 10 | YES |
+| 질병분류기호2 | varchar | 10 | YES |
+| 용법 | varchar | 140 | YES |
+| 사용기간 | int | NULL | YES |
+| 약국명 | varchar | 64 | YES |
+| 약사명 | varchar | 12 | YES |
+| 메시지ID | varchar | 25 | YES |
+| 원메시지ID | varchar | 25 | YES |
+| 발행번호 | varchar | 13 | YES |
+| 원발행번호 | varchar | 13 | YES |
+| 유효기간 | datetime | NULL | YES |
+| 처방전상태 | varchar | 16 | NO |
+| 송신자ID | varchar | 8 | YES |
+| 수신자ID | varchar | 8 | YES |
+| 전화번호 | varchar | 14 | YES |
+| 택배 | bit | NULL | YES |
+| 지불 | bit | NULL | YES |
+| 주소 | varchar | 80 | YES |
+| 지불보장금액 | varchar | 10 | YES |
+| DF파일명 | varchar | 21 | YES |
+| 대체 | tinyint | NULL | YES |
+| 지정여부 | tinyint | NULL | YES |
+| 수신일 | datetime | NULL | YES |
+| 특정기호 | varchar | 8 | YES |
+| 처방전구분 | varchar | 60 | YES |
+| 발행기관사업자번호 | varchar | 16 | YES |
+| 질병분류기호3 | varchar | 10 | YES |
+| 수진자전화번호 | varchar | 14 | YES |
+| 수진자핸드폰번호 | varchar | 14 | YES |
+| ErrCode | varchar | 8 | YES |
+| ErrMsg | varchar | 124 | YES |
+| 처방전발행번호 | varchar | 16 | YES |
+| 처방전저장동의 | varchar | 3 | YES |
+| 주민등록번호 | varbinary | 128 | YES |
+| 피주민등록번호 | varbinary | 128 | YES |
+| 질병분류기호4 | varchar | 10 | YES |
+| 질병분류기호5 | varchar | 10 | YES |
+| IsRead | bit | NULL | YES |
+| EMR업체코드 | varchar | 3 | YES |
+| EMR제품명 | varchar | 20 | YES |
+
+---
+
+### 9. dbo.TBLLib
+
+| 컬럼명 | 데이터 타입 | 길이 | Null 허용 |
+|---|---|---|---|
+| ID | int | NULL | NO |
+| 등록 | bit | NULL | NO |
+| 약품명 | varchar | 124 | NO |
+| 속명 | varchar | 124 | NO |
+| 제약사 | varchar | 64 | NO |
+| 코드구분 | char | 2 | NO |
+| 항목구분 | char | 4 | NO |
+| 바코드 | varchar | 16 | NO |
+| DI코드 | varchar | 15 | NO |
+| 최종수정일 | datetime | NULL | YES |
+| sUBDibCode | varchar | 21 | YES |
+| 향정마약구분ID | tinyint | NULL | NULL |
 
 ### 1단계 칼럼 검증 결과
 1. 완벽하게 일치하는 테이블 (수정 불필요)
@@ -50,16 +474,16 @@ dbo.TBL매출의료급여자격조회:
 
 ## Step 2 : TBL진료과LIB, tbl매출 샘플 테이블 간 조인키 확인
 ### 진료과LIB
-183311	31101011		이강일	0	99	99
-183312	31101011		염도성	0	99	99
-183313	31101011		문정삼	0	99	99
-183314	31101011		권구진	0	23	23
-183315	31101011		정미혜	0	1	119
-183316	31101011		서동혁	0	9	9
-183317	31101011		박지현	0	9	9
-183318	31101011		최재성	0	1	110
-183319	31101011		민병달	0	15	15
-183320	31101011		최현우	0	10	10
+183311	31101011		-----	0	99	99
+183312	31101011		-----	0	99	99
+183313	31101011		-----	0	99	99
+183314	31101011		-----	0	23	23
+183315	31101011		-----	0	1	119
+183316	31101011		-----	0	9	9
+183317	31101011		-----	0	9	9
+183318	31101011		-----	0	1	110
+183319	31101011		-----	0	15	15
+183320	31101011		-----	0	10	10
 
 ### tbl매출
 500198873	2026-01-16 18:27:21.833	33	37320424	허내과의원	-----	-----
