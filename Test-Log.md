@@ -1,6 +1,7 @@
 # 데이터 추출
 ## Step 1 : 주요 테이블들의 모든 칼럼명 확인
 
+'''
 dbo	tbl가족총매출	가족ID	int	NULL	NO
 dbo	tbl가족총매출	총내방	int	NULL	YES
 dbo	tbl가족총매출	총매출	money	NULL	YES
@@ -386,6 +387,7 @@ dbo	TBLLib	DI코드	varchar	15	NO
 dbo	TBLLib	최종수정일	datetime	NULL	YES
 dbo	TBLLib	sUBDibCode	varchar	21	YES
 dbo	TBLLib	향정마약구분ID	tinyint	NULL	YES
+'''
 
 ### 1단계 칼럼 검증 결과
 1. 완벽하게 일치하는 테이블 (수정 불필요)
