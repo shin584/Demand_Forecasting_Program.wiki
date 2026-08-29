@@ -642,4 +642,4 @@ dbo.TBL매출의료급여자격조회:
 
 ## 1단계 : 데이터 구조 및 방문 단위 검증 + 약품별 등장 빈도 분석
 
-* 2026-08-29 : [1단계 분석](../tree/master/test/validation_data/data_structure_validation.py
+* 2026-08-29 : [1단계 분석](../tree/master/test/validation_data/data_structure_validation.py)
