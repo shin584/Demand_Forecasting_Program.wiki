@@ -716,4 +716,53 @@ dbo.TBL매출의료급여자격조회:
 
 [등장 비율 20% 이상] - 총 0개
 
----
+
+## 2단계 : 재방문 조건별 민감도 분석
+
+* 2026-08-29
+* [2단계 분석](https://github.com/shin584/Demand_Forecasting_Program/blob/main/test/validation_data/Sensitivity%20analysis.py)
+
+* 결과
+
+[검증] 동일 방문 내 '다음내방일' 불일치 현황
+
+- 불일치 발생 방문 건수: 162건 (0.45%)
+- 현업 데이터베이스 기입 오류 또는 분할 결제 시 발생한 문제일 수 있습니다.
+- 이후 로직에서는 가장 늦은 날짜(max)를 채택하여 보수적으로 재방문을 추적합니다.        
+
+
+고빈도(10% 이상) 약품 수: 2개 추출 완료 (직접 연산)
+
+전체 조건에 대한 민감도 교차 분석을 진행 중입니다 (시간이 소요될 수 있습니다)...
+c:\project\demand_forcast_system\Sensitivity analysis.py:123: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  tracked = df_visit.groupby('고객ID').apply(find_revisits_all_criteria).reset_index(level=0, drop=True)
+
+[민감도 분석 요약] 기준별 재방문율 변화 (전체 구간)
+
+기준 A (공통 약품 1개 이상) + T1 → 74.5%
+기준 A (공통 약품 1개 이상) + T2 → 74.5%
+기준 A (공통 약품 1개 이상) + T3 → 68.4%
+기준 B (공통 약품 2개 이상) + T1 → 60.2%
+기준 B (공통 약품 2개 이상) + T2 → 60.2%
+기준 B (공통 약품 2개 이상) + T3 → 54.9%
+기준 C (약품 Jaccard 0.3 이상) + T1 → 71.1%
+기준 C (약품 Jaccard 0.3 이상) + T2 → 71.0%
+기준 C (약품 Jaccard 0.3 이상) + T3 → 64.8%
+기준 D (약품 Jaccard 0.5 이상) + T1 → 66.9%
+기준 D (약품 Jaccard 0.5 이상) + T2 → 66.9%
+기준 D (약품 Jaccard 0.5 이상) + T3 → 60.8%
+기준 E (병명 코드 교집합) + T1 → 34.9%
+기준 E (병명 코드 교집합) + T2 → 34.8%
+기준 E (병명 코드 교집합) + T3 → 30.5%
+기준 F (병명 교집합 OR 약품 2개 이상) + T1 → 63.6%
+기준 F (병명 교집합 OR 약품 2개 이상) + T2 → 63.5%
+기준 F (병명 교집합 OR 약품 2개 이상) + T3 → 57.9%
+기준 G (병명 교집합 AND Jaccard 0.3 이상) + T1 → 32.4%
+기준 G (병명 교집합 AND Jaccard 0.3 이상) + T2 → 32.3%
+기준 G (병명 교집합 AND Jaccard 0.3 이상) + T3 → 28.1%
+기준 H (고빈도 제외 + 공통 약품 1개 이상) + T1 → 73.9%
+기준 H (고빈도 제외 + 공통 약품 1개 이상) + T2 → 73.9%
+기준 H (고빈도 제외 + 공통 약품 1개 이상) + T3 → 67.8%
+
+체 분석 결과는 'sensitivity_analysis.csv'에 저장되었습니다.
+- [sensitivity_analysis.csv](https://github.com/shin584/Demand_Forecasting_Program/blob/main/test/validation_data/sensitivity_analysis.csv)
