@@ -1,6 +1,7 @@
 # 목차
  - [데이터 추출](#데이터-추출)
  - [데이터 분석](#데이터-분석)
+ - [만성환자의 직전 방문 처방내역 유사도 통계](#만성환자의-직전-방문-처방내역-유사도-통계)
 
 # 데이터 추출
 
@@ -766,3 +767,50 @@ c:\project\demand_forcast_system\Sensitivity analysis.py:123: FutureWarning: Dat
 
 체 분석 결과는 'sensitivity_analysis.csv'에 저장되었습니다.
 - [sensitivity_analysis.csv](https://github.com/shin584/Demand_Forecasting_Program/blob/main/test/validation_data/sensitivity_analysis.csv)
+
+# 만성환자의 직전 방문 처방내역 유사도 통계
+
+Setup: 2,974 Chronic customers and 38,409 consecutive visit pairs from the v0.3 extract. For each visit I compared its actual drug set with the set each option would have predicted from the visits before it. A real next visit carries 3.74 drugs on average.
+
+┌────────────────────┬────────────┬─────────┬───────────┬────────┬─────────────┐
+│                    │ Avg drugs  │         │           │        │ Predicted ÷ │
+│       Option       │ predicted  │ Jaccard │ Precision │ Recall │   actual    │
+│                    │            │         │           │        │   소모량    │
+├────────────────────┼────────────┼─────────┼───────────┼────────┼─────────────┤
+│ (a) latest visit   │ 3.75       │ 0.732   │ 0.781     │ 0.779  │ 0.99        │
+├────────────────────┼────────────┼─────────┼───────────┼────────┼─────────────┤
+│ (b) latest         │            │         │           │        │             │
+│ chronic-pattern    │ 3.77       │ 0.731   │ 0.779     │ 0.778  │ 1.01        │
+│ visit              │            │         │           │        │             │
+├────────────────────┼────────────┼─────────┼───────────┼────────┼─────────────┤
+│ (c) drugs still    │            │         │           │        │             │
+│ active (+14 days   │ 3.74       │ 0.650   │ 0.805     │ 0.721  │ 1.11        │
+│ slack)             │            │         │           │        │             │
+├────────────────────┼────────────┼─────────┼───────────┼────────┼─────────────┤
+│ (d) full history   │ 10.75      │ 0.510   │ 0.524     │ 0.897  │ 2.34        │
+│ (current)          │            │         │           │        │             │
+└────────────────────┴────────────┴─────────┴───────────┴────────┴─────────────┘
+
+Compared visit by visit, the latest visit overlaps more than the full history 54.9% of the time, ties 31.7%, and does worse 13.3%. (b) is effectively the same as (a): they tie on 97.4% of visits.
+
+By days since the previous visit (Jaccard):
+
+┌────────┬─────────────┬────────┬────────┬─────────┐
+│  Gap   │ Visit pairs │ Latest │ Active │ History │
+├────────┼─────────────┼────────┼────────┼─────────┤
+│ 0–30   │ 26,745      │ 0.72   │ 0.72   │ 0.51    │
+├────────┼─────────────┼────────┼────────┼─────────┤
+│ 31–60  │ 8,190       │ 0.81   │ 0.61   │ 0.54    │
+├────────┼─────────────┼────────┼────────┼─────────┤
+│ 61–90  │ 1,860       │ 0.77   │ 0.38   │ 0.52    │
+├────────┼─────────────┼────────┼────────┼─────────┤
+│ 91–180 │ 936         │ 0.54   │ 0.02   │ 0.42    │
+├────────┼─────────────┼────────┼────────┼─────────┤
+│ 180+   │ 678         │ 0.35   │ 0.00   │ 0.31    │
+└────────┴─────────────┴────────┴────────┴─────────┘
+
+What this shows:
+- The full history overstates volume by 2.3× per visit. The issue estimated 1.5–1.7×; that was measured at a single snapshot date, and this measures it at every visit.
+- (a) gets the volume almost exactly right (0.99×). It misses about 22% of next-visit drugs and over-includes about 22%, and the two roughly cancel.
+- (c) is ruled out. At long gaps its drug list is empty by construction, so customers who return after a lapse would get no demand at all. That's the lapse question showing up again: it belongs in Q1, not in the choice of drug list.
+- The cold-prescription worry for (a) doesn't show up in practice. (b) should protect against it, and it gained nothing.
