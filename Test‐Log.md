@@ -772,9 +772,6 @@ c:\project\demand_forcast_system\Sensitivity analysis.py:123: FutureWarning: Dat
 
 Setup: 2,974 Chronic customers and 38,409 consecutive visit pairs from the v0.3 extract. For each visit I compared its actual drug set with the set each option would have predicted from the visits before it. A real next visit carries 3.74 drugs on average.
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
 옵션 | 평균 예측 약품 수 | 자카드 유사도 | 정밀도 (Precision) | 재현율 (Recall) | 예측/실제 소모량 비율
 -- | -- | -- | -- | -- | --
 (a) 최근 내방 (Latest Visit) | 3.75 | 0.732 | 0.781 | 0.779 | 0.99
@@ -782,17 +779,11 @@ Setup: 2,974 Chronic customers and 38,409 consecutive visit pairs from the v0.3 
 (c) 유효 기간 내 약품 (+14일 여유) | 3.74 | 0.650 | 0.805 | 0.721 | 1.11
 (d) 전체 이력 (Full History - 기존 방식) | 10.75 | 0.510 | 0.524 | 0.897 | 2.34
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-
 Compared visit by visit, the latest visit overlaps more than the full history 54.9% of the time, ties 31.7%, and does worse 13.3%. (b) is effectively the same as (a): they tie on 97.4% of visits.
 
 By days since the previous visit (Jaccard):
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+
 경과 일수 (Gap) | 내방 쌍 수 (Visit Pairs) | (a) 최근 내방 | (c) 유효 약품 | (d) 전체 이력
 -- | -- | -- | -- | --
 0–30일 | 26,745 | 0.72 | 0.72 | 0.51
@@ -801,9 +792,7 @@ By days since the previous visit (Jaccard):
 91–180일 | 936 | 0.54 | 0.02 | 0.42
 180일 이상 | 678 | 0.35 | 0.00 | 0.31
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+
 
 What this shows:
 - The full history overstates volume by 2.3× per visit. The issue estimated 1.5–1.7×; that was measured at a single snapshot date, and this measures it at every visit.
