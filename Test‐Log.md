@@ -2,6 +2,7 @@
  - [데이터 추출](#데이터-추출)
  - [데이터 분석](#데이터-분석)
  - [만성환자의 직전 방문 처방내역 유사도 통계](#만성환자의-직전-방문-처방내역-유사도-통계)
+ - [단순 배수 음성 샘플링의 문제점](#단순-배수-음성-샘플링의-문제점)
 
 # 데이터 추출
 
@@ -799,3 +800,20 @@ What this shows:
 - (a) gets the volume almost exactly right (0.99×). It misses about 22% of next-visit drugs and over-includes about 22%, and the two roughly cancel.
 - (c) is ruled out. At long gaps its drug list is empty by construction, so customers who return after a lapse would get no demand at all. That's the lapse question showing up again: it belongs in Q1, not in the choice of drug list.
 - The cold-prescription worry for (a) doesn't show up in practice. (b) should protect against it, and it gained nothing.
+
+# 단순 배수 음성 샘플링의 문제점
+
+
+마지막 방문 후 경과 일수 | 2025-09-08 기준 평균 예측 확률 p (#29 이전)
+0–30일 | 0.641 (0.450)
+31–60일 | 0.866 (0.930)
+61–90일 | 0.935 (0.990)
+91–180일 | 0.959 (0.997)
+
+* 음성 샘플을 생성할 때 정확한 고정 배수 지점에 생성함.
+   * 각 방문마다 처방조제일수의 1.25배, 1.5배, 2배, 3배, 4배 시점 및 이탈 상한선 직전 날(179일차)에 음성 샘플을 추가
+* "오늘 날짜가 처방일수의 $1.25\times, 1.5\times, 2\times\dots$ 딱 떨어지는 배수인가?"
+   $\rightarrow$ YES: "학습 데이터에서 봤던 음성 샘플이다! 내일 절대 안 옴 ($p = 0.09$)"
+   $\rightarrow$ NO (격자선 밖): "학습 데이터에서 여긴 음성으로 본 적이 없다. 무조건 내일 옴 ($p = 0.88 \sim 0.96$)"
+* 규칙적인 위치에 음성 샘플을 생성한 결과 해당 규칙이 아닌날은 무조건 정답으로 찍어버리는 문제 발생
+* 랜덤 날짜에 음성 샘플을 생성하는 방법이 유효해 보임.
